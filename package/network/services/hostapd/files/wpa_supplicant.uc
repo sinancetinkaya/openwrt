@@ -1165,7 +1165,7 @@ function iface_hostapd_notify(ifname, iface, state)
 		if (!mld) {
 			msg.frequency = status.frequency;
 			msg.sec_chan_offset = status.sec_chan_offset;
-			msg.ch_width = status.ch_width;
+			if (status.ch_width) msg.ch_width = status.ch_width;
 		}
 		break;
 	default:
